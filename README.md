@@ -160,7 +160,7 @@ A machine-readable citation is in `CITATION.cff`.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Copyright © 2026 Regents of the University of Minnesota. Released under the [MIT License](LICENSE); see [Copyright.txt](Copyright.txt). Authorship and citation are unaffected: please cite as shown in [Citation](#citation).
 
 ## Acknowledgments
 

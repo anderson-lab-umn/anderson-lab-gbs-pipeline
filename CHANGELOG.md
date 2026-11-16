@@ -31,7 +31,7 @@ First public release. This version was used to re-call the UMN hard red spring w
 - **Step 3: placeholder quarantine.** Step 3 now also sets aside `x...x` placeholders for non-germinated lines (e.g. `F62026_x0018x`), alongside names containing "blank", so they don't stop the run at the zero-read check.
 - **Comments.** Trimmed internal SLURM job IDs from comments.
 - **Template.** Renamed the sample manifest template to `templates/sample_manifest_template.txt` and converted it to Unix line endings.
-- Added `README.md`, `CITATION.cff`, `.zenodo.json`, `LICENSE`, `environment.yml` and `.gitignore`.
+- Added `README.md`, `CITATION.cff`, `.zenodo.json`, `LICENSE`, `Copyright.txt`, `environment.yml` and `.gitignore`. Copyright is held by the Regents of the University of Minnesota, as UMN policy requires for software made by university employees; the license is MIT.
 
 ## Earlier history
 

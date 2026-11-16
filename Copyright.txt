@@ -1,0 +1,7 @@
+© 2026 Regents of the University of Minnesota. All rights reserved.
+
+This software is released under the MIT License; see the LICENSE file.
+
+Third-party software: this repository contains no third-party code. The
+pipeline runs separately installed tools (Sabre, Cutadapt, BWA, SAMtools,
+BCFtools, HTSlib and GNU parallel), each distributed under its own license.
