@@ -1,0 +1,54 @@
+# .gitignore: files Git should never add to this repository.
+# The repository holds the pipeline code and documentation only. Sequence
+# data, alignments, genotype calls and run logs stay on MSI.
+
+# Sequencing reads
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+
+# Alignments and indexes
+*.bam
+*.bai
+*.csi
+*.sam
+*.cram
+
+# Variant calls
+*.vcf
+*.vcf.gz
+*.bcf
+*.tbi
+
+# Per-project config files and pipeline output
+*.cfg
+*_runtime.log
+*.tool_versions.txt
+*.run_provenance.txt
+fastq_records_per_barcode.txt
+flagstat_summary.txt
+trimming_success.log
+failed_trimming.log
+quarantine_blanks/
+corrupt_fastq_files/
+keyDir/
+
+# Project barcode files (generated per project from the manifest)
+*_pool*.txt
+
+# SLURM job output
+*.o
+*.e
+slurm-*.out
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Editor and OS clutter
+.DS_Store
+Thumbs.db
+~$*
+*.swp

@@ -1,0 +1,17 @@
+# Conda environment for Sabre (Step 1 demultiplexing).
+# Create it with:
+#   conda env create -f environment.yml -p /path/to/conda_envs/sabre
+# then set SABRE_ENV in scripts/01_demux_and_concat.sh to that path.
+#
+# At MSI, build it inside compat-start with the anaconda install named in
+# CONDA_ACTIVATE, so it matches the layer Step 1 runs in.
+#
+# Tested on MSI (Nov 2026): installs sabre 1.000 (bioconda build h5bf99c6_2)
+# plus zlib and the GCC runtime libraries from conda-forge.
+name: sabre
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults   # skip Anaconda's 'defaults' channel (blocked at some institutions, incl. MSI)
+dependencies:
+  - sabre=1.000

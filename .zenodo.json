@@ -1,0 +1,49 @@
+{
+  "title": "Anderson Lab GBS Pipeline",
+  "upload_type": "software",
+  "description": "A five-step SLURM pipeline for processing two-enzyme (PstI-MspI) genotyping-by-sequencing reads into filtered SNP genotype calls: demultiplexing (Sabre), adapter trimming (Cutadapt), alignment (BWA-MEM, SAMtools), variant calling (BCFtools), and use-specific VCF filtering with a recorded provenance file. Supports hexaploid wheat, intermediate wheatgrass (Kernza), rye, pennycress, and camelina. Developed in the Anderson Lab, Department of Agronomy and Plant Genetics, University of Minnesota.",
+  "creators": [
+    {
+      "name": "Conley, Emily",
+      "affiliation": "Department of Agronomy and Plant Genetics, University of Minnesota",
+      "orcid": "0000-0001-5110-3745"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Anderson, James A.",
+      "affiliation": "Department of Agronomy and Plant Genetics, University of Minnesota",
+      "type": "Supervisor"
+    },
+    {
+      "name": "Fraser, Max",
+      "affiliation": "University of Minnesota",
+      "type": "ProjectMember"
+    },
+    {
+      "name": "Bajgain, Prabin",
+      "affiliation": "University of Minnesota",
+      "type": "ProjectMember"
+    },
+    {
+      "name": "Zhang, Xiaofei",
+      "affiliation": "University of Minnesota",
+      "type": "ProjectMember"
+    },
+    {
+      "name": "Gao, Liangliang",
+      "affiliation": "University of Minnesota",
+      "type": "ProjectMember"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "genotyping-by-sequencing",
+    "GBS",
+    "SNP calling",
+    "wheat",
+    "plant breeding",
+    "bioinformatics pipeline",
+    "SLURM"
+  ]
+}

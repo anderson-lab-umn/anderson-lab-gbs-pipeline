@@ -1,0 +1,81 @@
+cff-version: 1.2.0
+message: "If you use this pipeline, please cite it as below."
+type: software
+title: "Anderson Lab GBS Pipeline"
+abstract: >-
+  A five-step SLURM pipeline for processing two-enzyme (PstI-MspI)
+  genotyping-by-sequencing reads into filtered SNP genotype calls:
+  demultiplexing (Sabre), adapter trimming (Cutadapt), alignment (BWA-MEM,
+  SAMtools), variant calling (BCFtools), and use-specific VCF filtering with a
+  recorded provenance file. Supports hexaploid wheat, intermediate wheatgrass
+  (Kernza), rye, pennycress, and camelina.
+authors:
+  - family-names: Conley
+    given-names: Emily
+    affiliation: "Department of Agronomy and Plant Genetics, University of Minnesota"
+    email: econley@umn.edu
+    orcid: "https://orcid.org/0000-0001-5110-3745"
+version: "1.0.0"
+date-released: "2026-11-13"  # update to the actual release date when you tag v1.0.0
+license: MIT
+repository-code: "https://github.com/econley1024/anderson-lab-gbs-pipeline"
+doi: "10.5281/zenodo.XXXXXXX"
+keywords:
+  - genotyping-by-sequencing
+  - GBS
+  - SNP calling
+  - wheat
+  - plant breeding
+  - bioinformatics pipeline
+  - SLURM
+references:
+  - type: article
+    title: "Twelve years of SAMtools and BCFtools"
+    authors:
+      - family-names: Danecek
+        given-names: Petr
+      - name: "et al."
+    journal: GigaScience
+    volume: 10
+    issue: 2
+    year: 2021
+    doi: "10.1093/gigascience/giab008"
+  - type: article
+    title: "Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM"
+    authors:
+      - family-names: Li
+        given-names: Heng
+    year: 2013
+    url: "https://arxiv.org/abs/1303.3997"
+  - type: article
+    title: "Cutadapt removes adapter sequences from high-throughput sequencing reads"
+    authors:
+      - family-names: Martin
+        given-names: Marcel
+    journal: EMBnet.journal
+    volume: 17
+    issue: 1
+    year: 2011
+    doi: "10.14806/ej.17.1.200"
+  - type: article
+    title: "Development of high-density genetic maps for barley and wheat using a novel two-enzyme genotyping-by-sequencing approach"
+    authors:
+      - family-names: Poland
+        given-names: Jesse A.
+      - family-names: Brown
+        given-names: Patrick J.
+      - family-names: Sorrells
+        given-names: Mark E.
+      - family-names: Jannink
+        given-names: Jean-Luc
+    journal: PLoS ONE
+    volume: 7
+    issue: 2
+    year: 2012
+    doi: "10.1371/journal.pone.0032253"
+  - type: software
+    title: "Sabre: a barcode demultiplexing and trimming tool for FastQ files"
+    authors:
+      - family-names: Joshi
+        given-names: Nikhil
+    url: "https://github.com/najoshi/sabre"
