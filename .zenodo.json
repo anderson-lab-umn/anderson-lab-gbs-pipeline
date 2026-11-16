@@ -7,14 +7,13 @@
       "name": "Conley, Emily",
       "affiliation": "Department of Agronomy and Plant Genetics, University of Minnesota",
       "orcid": "0000-0001-5110-3745"
+    },
+    {
+      "name": "Anderson, James A.",
+      "affiliation": "Department of Agronomy and Plant Genetics, University of Minnesota"
     }
   ],
   "contributors": [
-    {
-      "name": "Anderson, James A.",
-      "affiliation": "Department of Agronomy and Plant Genetics, University of Minnesota",
-      "type": "Supervisor"
-    },
     {
       "name": "Fraser, Max",
       "affiliation": "University of Minnesota",

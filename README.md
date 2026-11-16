@@ -4,7 +4,7 @@ A five-step SLURM pipeline that turns raw, multiplexed genotyping-by-sequencing 
 
 Supported crops: hexaploid wheat (*Triticum aestivum*), intermediate wheatgrass/Kernza (*Thinopyrum intermedium*), rye (*Secale cereale*), pennycress (*Thlaspi arvense*), and camelina (*Camelina sativa*).
 
-**Author:** Emily Conley ([ORCID 0000-0001-5110-3745](https://orcid.org/0000-0001-5110-3745))
+**Authors:** Emily Conley ([ORCID 0000-0001-5110-3745](https://orcid.org/0000-0001-5110-3745)) and James A. Anderson
 **Current version:** 1.0.0. See [CHANGELOG.md](CHANGELOG.md).
 
 If you use this pipeline, please cite it (see [Citation](#citation)).
@@ -49,7 +49,7 @@ The scripts are written for MSI (SLURM, environment modules, `/scratch.global`).
 | Software | Version used | Reference |
 |---|---|---|
 | Sabre | 1.000 (Bioconda) | https://github.com/najoshi/sabre |
-| Cutadapt | [X] | Martin (2011) |
+| Cutadapt | 5.0 | Martin (2011) |
 | BWA (BWA-MEM) | 0.7.17-r1188 | Li (2013) |
 | SAMtools | 1.21 | Danecek et al. (2021) |
 | BCFtools / HTSlib | [X] | Danecek et al. (2021) |
@@ -144,7 +144,7 @@ You'll also need to change the `module load` lines, the SLURM partitions and res
 
 If you use this pipeline, please cite:
 
-> Conley, E. (2026). *Anderson Lab GBS Pipeline* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+> Conley, E., & Anderson, J. A. (2026). *Anderson Lab GBS Pipeline* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
 
 Please also cite the tools the pipeline wraps:
 

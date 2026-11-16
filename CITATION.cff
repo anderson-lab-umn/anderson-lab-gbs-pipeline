@@ -15,6 +15,9 @@ authors:
     affiliation: "Department of Agronomy and Plant Genetics, University of Minnesota"
     email: econley@umn.edu
     orcid: "https://orcid.org/0000-0001-5110-3745"
+  - family-names: Anderson
+    given-names: James A.
+    affiliation: "Department of Agronomy and Plant Genetics, University of Minnesota"
 version: "1.0.0"
 date-released: "2026-11-13"  # update to the actual release date when you tag v1.0.0
 license: MIT
