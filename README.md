@@ -172,4 +172,4 @@ If you publish results produced with this pipeline on MSI, MSI asks you to ackno
 
 ## Contact
 
-Emily Conley (econley@umn.edu), Department of Agronomy and Plant Genetics, University of Minnesota. Please report problems through [GitHub Issues](https://github.com/econley1024/anderson-lab-gbs-pipeline/issues).
+Emily Conley (econley@umn.edu), Department of Agronomy and Plant Genetics, University of Minnesota. Please report problems through [GitHub Issues](https://github.com/anderson-lab-umn/anderson-lab-gbs-pipeline/issues).

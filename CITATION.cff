@@ -21,7 +21,7 @@ authors:
 version: "1.0.0"
 date-released: "2026-11-13"  # update to the actual release date when you tag v1.0.0
 license: MIT
-repository-code: "https://github.com/econley1024/anderson-lab-gbs-pipeline"
+repository-code: "https://github.com/anderson-lab-umn/anderson-lab-gbs-pipeline"
 doi: "10.5281/zenodo.XXXXXXX"
 keywords:
   - genotyping-by-sequencing
