@@ -28,9 +28,9 @@ PROJECT_ROOT="/scratch.global/wheatlab"     # projects live at $PROJECT_ROOT/<cr
 ##############################################################################
 
 # Load native Rocky 8 modules
-module load bwa
-module load samtools
-module load parallel
+module load bwa/0.7.17
+module load samtools/1.21
+module load parallel/20210822
 
 # Export all variables for parallel processes
 set -a

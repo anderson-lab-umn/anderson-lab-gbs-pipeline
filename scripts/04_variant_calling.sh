@@ -28,10 +28,10 @@ PROJECT_ROOT="/scratch.global/wheatlab"     # projects live at $PROJECT_ROOT/<cr
 ##############################################################################
 
 # Load native Rocky 8 modules
-module load samtools
-module load htslib
-module load bcftools
-module load parallel
+module load samtools/1.21
+module load htslib/1.16-gcc-8.2.0-x236tnl
+module load bcftools/1.16-gcc-8.2.0-5d4xg4y
+module load parallel/20210822
 
 # Parse population name
 pop="${SLURM_JOB_NAME%%_varcall}"

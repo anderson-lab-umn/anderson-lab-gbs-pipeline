@@ -44,8 +44,8 @@ PROJECT_ROOT="/scratch.global/wheatlab"     # projects live at $PROJECT_ROOT/<cr
 
 # Load native Rocky 8 modules. Step 5 runs entirely in the native
 # environment -- no compat-start / conda layer is needed here.
-module load bcftools
-module load htslib
+module load bcftools/1.16-gcc-8.2.0-5d4xg4y
+module load htslib/1.16-gcc-8.2.0-x236tnl
 
 # Parse population name (strips the 'filter' prefix from the job name)
 pop="${SLURM_JOB_NAME#filter}"
