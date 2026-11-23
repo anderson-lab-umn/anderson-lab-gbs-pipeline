@@ -66,7 +66,7 @@ fi
 # for a keyDir/<pop>.cfg file matching this project, wherever it lives.
 # ---------------------------------------------------------------------------
 config_file=$(find "${PROJECT_ROOT}" -maxdepth 4 -type f \
-    -path "*/${pop}/keyDir/${pop}.cfg" 2>/dev/null | head -n 1)
+    -path "*/${pop}/keyDir/${pop}.cfg" 2>/dev/null | head -n 1 || true)
 if [[ -z "$config_file" ]]; then
     echo "[ERROR] Could not find a config file named ${pop}.cfg for project '${pop}'" >&2
     echo "        anywhere under ${PROJECT_ROOT}/<crop>/${pop}/keyDir/." >&2
@@ -339,10 +339,10 @@ MAF=CHANGE_ME
 REQUIRE_HOM_ALT=CHANGE_ME   # wheat/camelina: true  |  kernza/pennycress: false  (see note above)
 APPLY_HET_FILTER=CHANGE_ME  # see note above before enabling
 HET_MAX=CHANGE_ME           # max % of samples allowed to be heterozygous at a site, if APPLY_HET_FILTER=true
-APPLY_SEG_TEST=CHANGE_ME    # TRUE BIPARENTAL populations only, see note above
-SEG_POP_TYPE=CHANGE_ME      # RIL_DH or F2 -- must match your actual population structure
-SEG_SIGNIFICANCE=CHANGE_ME  # one of 0.05, 0.01, 0.001, 0.0001, 0.00001
-SEG_MIN_N=CHANGE_ME         # minimum testable genotype calls required to run the test at a site
+APPLY_SEG_TEST=false   # TRUE BIPARENTAL populations only, see note above
+SEG_POP_TYPE=NA        # RIL_DH or F2 -- only used if APPLY_SEG_TEST=true
+SEG_SIGNIFICANCE=NA    # 0.05, 0.01, 0.001, 0.0001 or 0.00001 -- only used if APPLY_SEG_TEST=true
+SEG_MIN_N=NA           # minimum testable genotype calls -- only used if APPLY_SEG_TEST=true
 
 ##############################################################################
 # This is a shared TEMPLATE. Every value above must be set for your specific
@@ -352,8 +352,8 @@ SEG_MIN_N=CHANGE_ME         # minimum testable genotype calls required to run th
 # rather than silently inheriting whoever last edited this file's choices.
 ##############################################################################
 for _param_name in MQ DP GQ MISS_LENIENT IMISS MISS_STRICT MAF REQUIRE_HOM_ALT APPLY_HET_FILTER HET_MAX APPLY_SEG_TEST SEG_POP_TYPE SEG_SIGNIFICANCE SEG_MIN_N; do
-    if [[ "${!_param_name}" == "CHANGE_ME" ]]; then
-        echo "[ERROR] $_param_name is still set to the placeholder value CHANGE_ME." >&2
+    if [[ -z "${!_param_name:-}" || "${!_param_name:-}" == "CHANGE_ME" ]]; then
+        echo "[ERROR] $_param_name is unset, empty, or still set to the placeholder value CHANGE_ME." >&2
         echo "        Edit the USER-EDITABLE FILTERING PARAMETERS block near the top" >&2
         echo "        of this script before submitting -- copy the QUICK-START PRESET" >&2
         echo "        above that matches your crop and analysis goal, then adjust as" >&2
@@ -367,7 +367,7 @@ unset _param_name
 ##############################################################################
 
 # Resolve Step 4 (Variant Calling) directory
-varcall_dir=$(ls -td "${PROJECT_ROOT}/${crop}/${pop}/${pop}_varcall_"* 2>/dev/null | head -n 1)
+varcall_dir=$(ls -td "${PROJECT_ROOT}/${crop}/${pop}/${pop}_varcall_"* 2>/dev/null | head -n 1 || true)
 echo "[INFO] Found variant calling directory: $varcall_dir"
 if [[ -z "$varcall_dir" || ! -d "$varcall_dir" ]]; then
     echo "[ERROR] Failed to resolve variant calling directory for $pop. Ensure Step 4 succeeded." >&2
@@ -456,7 +456,7 @@ else
     /^#/{next}
     {
         for (i=10; i<=NF; i++) {
-            if ($i ~ /^(\.\/\.|\.\/\||\|\/\.)/) missing_counts[samples[i-9]]++
+            if ($i ~ /^\.([\/|]\.)?(:|$)/) missing_counts[samples[i-9]]++
         }
     }
     END {
@@ -748,7 +748,7 @@ Samples:              $FINAL_SAMPLES
 Tool versions
 -------------
 Step 5 bcftools:     $(bcftools --version 2>/dev/null | head -n 2 | paste -sd ' ' - || true)
-Master VCF header:   $(bcftools view -h "$MASTER_VCF" 2>/dev/null | grep -m1 '^##bcftools_callVersion' || echo NA)
+Master VCF header:   $(grep -m1 '^##bcftools_callVersion' "$MASTER_VCF" || echo NA)
 EOF
 
 # Append the per-step tool versions recorded by Steps 1-4.

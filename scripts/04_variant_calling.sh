@@ -52,7 +52,7 @@ fi
 # for a keyDir/<pop>.cfg file matching this project, wherever it lives.
 # ---------------------------------------------------------------------------
 config_file=$(find "${PROJECT_ROOT}" -maxdepth 4 -type f \
-    -path "*/${pop}/keyDir/${pop}.cfg" 2>/dev/null | head -n 1)
+    -path "*/${pop}/keyDir/${pop}.cfg" 2>/dev/null | head -n 1 || true)
 if [[ -z "$config_file" ]]; then
     echo "[ERROR] Could not find a config file named ${pop}.cfg for project '${pop}'" >&2
     echo "        anywhere under ${PROJECT_ROOT}/<crop>/${pop}/keyDir/." >&2
@@ -129,7 +129,7 @@ echo "[INFO] BAQ enabled: $baq"
 echo "[INFO] Variant caller algorithm: $caller  (c = consensus, m = multiallelic)"
 
 # Resolve Step 3 (Alignment) directory
-align_dir=$(ls -td "${PROJECT_ROOT}/${crop}/${pop}/${pop}_align_verify_"* 2>/dev/null | head -n 1)
+align_dir=$(ls -td "${PROJECT_ROOT}/${crop}/${pop}/${pop}_align_verify_"* 2>/dev/null | head -n 1 || true)
 echo "[INFO] Found alignment directory: $align_dir"
 if [[ -z "$align_dir" || ! -d "$align_dir" ]]; then
     echo "[ERROR] Failed to resolve alignment directory for $pop. Ensure Step 3 ran successfully." >&2
@@ -402,7 +402,7 @@ else
     bcftools reheader -s "$sample_names_file" -o "${pop}.vcf" "${pop}.rawnames.vcf"
     rm -f "${pop}.rawnames.vcf"
     echo "[INFO] Sample names in ${pop}.vcf now match LineIDs, e.g.:"
-    bcftools query -l "${pop}.vcf" | head -3
+    bcftools query -l "${pop}.vcf" | awk 'NR<=3'
 fi
 
 #######################################################################
