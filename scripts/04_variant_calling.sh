@@ -4,7 +4,7 @@
 #SBATCH --time=30:00:00
 #SBATCH --partition=msibigmem
 #SBATCH --ntasks=24
-#SBATCH --mem=1100G
+#SBATCH --mem=300G
 #SBATCH --mail-type=ALL
 #SBATCH --output="%x_%j.o"
 #SBATCH --error="%x_%j.e"
@@ -29,8 +29,7 @@ PROJECT_ROOT="/scratch.global/wheatlab"     # projects live at $PROJECT_ROOT/<cr
 
 # Load native Rocky 8 modules
 module load samtools/1.21
-module load htslib/1.16-gcc-8.2.0-x236tnl
-module load bcftools/1.16-gcc-8.2.0-5d4xg4y
+module load bcftools/1.23.1   # bundles htslib 1.23.1; replaces MSI's mislabeled bcftools/1.16-gcc-8.2.0-5d4xg4y (actually 1.6)
 module load parallel/20210822
 
 # Parse population name
@@ -338,7 +337,7 @@ process_chromosome() {
     echo "[$(date)] Starting variant calling for chromosome: $chr"
 
     bcftools mpileup -Ou -I ${mpileup_baq_flag} -a DP,AD -f "${ref_file}" -b bam.list.txt -r "$chr" | \
-    bcftools call -A${caller}v -Ov -f GQ -o "${pop}.${chr}.vcf"
+    bcftools call -A${caller}v -Ov -a GQ -o "${pop}.${chr}.vcf"
 
     local status=$?
     if [[ $status -ne 0 ]]; then
@@ -411,6 +410,7 @@ fi
 
 if [[ -f "${pop}.vcf" && -s "${pop}.vcf" ]]; then
     echo "[INFO] Variant Calling Pipeline completed successfully at $(date)!"
+    date > "${output_dir}/${pop}.varcall_complete"   # Step 5 checks for this file
 else
     echo "[ERROR] Pipeline finished, but master VCF (${pop}.vcf) is missing or empty." >&2
     exit 1

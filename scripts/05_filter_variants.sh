@@ -44,8 +44,8 @@ PROJECT_ROOT="/scratch.global/wheatlab"     # projects live at $PROJECT_ROOT/<cr
 
 # Load native Rocky 8 modules. Step 5 runs entirely in the native
 # environment -- no compat-start / conda layer is needed here.
-module load bcftools/1.16-gcc-8.2.0-5d4xg4y
-module load htslib/1.16-gcc-8.2.0-x236tnl
+module load bcftools/1.23.1   # bundles htslib 1.23.1; replaces MSI's mislabeled bcftools/1.16-gcc-8.2.0-5d4xg4y (actually 1.6)
+command -v bgzip >/dev/null || { echo "[ERROR] bgzip not found after loading bcftools/1.23.1" >&2; exit 1; }
 
 # Parse population name (strips the 'filter' prefix from the job name)
 pop="${SLURM_JOB_NAME#filter}"
@@ -344,6 +344,10 @@ SEG_POP_TYPE=NA        # RIL_DH or F2 -- only used if APPLY_SEG_TEST=true
 SEG_SIGNIFICANCE=NA    # 0.05, 0.01, 0.001, 0.0001 or 0.00001 -- only used if APPLY_SEG_TEST=true
 SEG_MIN_N=NA           # minimum testable genotype calls -- only used if APPLY_SEG_TEST=true
 
+# Optional sample handling -- leave as "" to skip:
+EXCLUDE_SAMPLE_REGEX=""   # samples whose names match this (grep -E) are removed BEFORE any filtering, e.g. "empty|blank"
+STRIP_PREFIX=""           # removed from the start of every sample name in the FINAL VCF only, e.g. "URN2026_"
+
 ##############################################################################
 # This is a shared TEMPLATE. Every value above must be set for your specific
 # project before this will run -- copy the QUICK-START PRESET above that
@@ -380,6 +384,14 @@ if [[ ! -f "$MASTER_VCF" ]]; then
     echo "[ERROR] Master VCF ($MASTER_VCF) not found!" >&2
     exit 1
 fi
+# Step 4 writes <pop>.varcall_complete only after it finishes successfully.
+if [[ ! -f "${varcall_dir}/${pop}.varcall_complete" ]]; then
+    echo "[ERROR] No ${pop}.varcall_complete in $varcall_dir -- Step 4 may not have finished." >&2
+    echo "        Check that run's log. If it DID finish (runs from before this check" >&2
+    echo "        was added don't write the marker), create it by hand and resubmit:" >&2
+    echo "            date > ${varcall_dir}/${pop}.varcall_complete" >&2
+    exit 1
+fi
 
 # Create output directory for Filtering
 output_dir="${PROJECT_ROOT}/${crop}/${pop}/${SLURM_JOB_NAME}_${SLURM_JOB_ID}"
@@ -411,24 +423,47 @@ echo "   Minor Allele Frequency: $MAF"
 echo "   Require >=1 homozygous-ALT call: $REQUIRE_HOM_ALT"
 echo "   Heterozygosity ceiling filter: $APPLY_HET_FILTER (max ${HET_MAX}% het if enabled)"
 echo "   Segregation ratio test: $APPLY_SEG_TEST (pop type=$SEG_POP_TYPE, significance=$SEG_SIGNIFICANCE if enabled)"
+echo "   Samples excluded before filtering: names matching '${EXCLUDE_SAMPLE_REGEX:-<none>}'"
+echo "   Prefix stripped from final sample names: '${STRIP_PREFIX:-<none>}'"
 
 INPUT_VCF="${pop}.vcf"
 
-# Step 0: Initial Mapping Quality (MQ) filter
+# Steps 0-2 run as ONE streamed pipeline (-Ou passes uncompressed BCF between
+# commands), so the full-size Step 0 and Step 1 intermediate VCFs are never
+# written to disk. Results are identical to running the steps separately.
+#   Step 0: remove samples matching EXCLUDE_SAMPLE_REGEX (if set), so they don't
+#           affect missingness or allele frequencies; then the MQ filter
+#   Step 1: set low-depth / low-GQ genotypes to missing; keep biallelic SNPs
+#   Step 2: lenient site-level missingness filter
+EXCLUDED_SAMPLES="${pop}.ExcludedBeforeFiltering.txt"
+n_input_samples=$(bcftools query -l "$INPUT_VCF" | wc -l)
+if [[ -n "$EXCLUDE_SAMPLE_REGEX" ]]; then
+    bcftools query -l "$INPUT_VCF" | { grep -E "$EXCLUDE_SAMPLE_REGEX" || true; } > "$EXCLUDED_SAMPLES"
+else
+    > "$EXCLUDED_SAMPLES"
+fi
+n_excluded=$(wc -l < "$EXCLUDED_SAMPLES")
+if [[ "$n_excluded" -ge "$n_input_samples" ]]; then
+    echo "[ERROR] EXCLUDE_SAMPLE_REGEX='$EXCLUDE_SAMPLE_REGEX' matches all $n_input_samples samples." >&2
+    exit 1
+fi
+SAMPLE_ARGS=()
+if [[ "$n_excluded" -gt 0 ]]; then
+    echo "[INFO] Step 0: Removing $n_excluded of $n_input_samples samples matching '$EXCLUDE_SAMPLE_REGEX' (listed in $EXCLUDED_SAMPLES)"
+    SAMPLE_ARGS=(-S "^${EXCLUDED_SAMPLES}")
+else
+    echo "[INFO] Step 0: No samples excluded before filtering ($n_input_samples samples)"
+fi
 echo "[INFO] Step 0: Filtering by Mapping Quality (MQ >= $MQ)"
-VCF_STEP0="${pop}.mq${MQ}.vcf"
-bcftools filter -i "MQ>=${MQ}" "$INPUT_VCF" -o "$VCF_STEP0"
-
-# Step 1: Hard Filtering (DP, GQ) and keeping biallelic SNPs
-echo "[INFO] Step 1: Hard Filtering (DP, GQ) and keeping biallelic SNPs"
-VCF_STEP1="${pop}.mq${MQ}.dp${DP}.gq${GQ}.biallelic.vcf"
-bcftools filter -S . -e "FMT/DP<${DP} | FMT/GQ<${GQ}" "$VCF_STEP0" | \
-bcftools view -m2 -M2 -v snps -o "$VCF_STEP1"
-
-# Step 2: Lenient site-level missingness filter
+echo "[INFO] Step 1: Hard Filtering (DP >= $DP, GQ >= $GQ) and keeping biallelic SNPs"
 echo "[INFO] Step 2: Lenient site-level filter (>${MISS_LENIENT}% missing)"
 VCF_STEP2="${pop}.mq${MQ}.dp${DP}.gq${GQ}.biallelic.site_miss${MISS_LENIENT}.vcf"
-bcftools view -e "F_MISSING > ${MISS_LENIENT_DEC}" -o "$VCF_STEP2" "$VCF_STEP1"
+bcftools view ${SAMPLE_ARGS[@]+"${SAMPLE_ARGS[@]}"} -Ou "$INPUT_VCF" | \
+bcftools filter -i "MQ>=${MQ}" -Ou | \
+bcftools filter -S . -e "FMT/DP<${DP} | FMT/GQ<${GQ}" -Ou | \
+bcftools view -m2 -M2 -v snps -Ou | \
+bcftools view -e "F_MISSING > ${MISS_LENIENT_DEC}" -o "$VCF_STEP2"
+echo "[INFO] Steps 0-2 complete: $((n_input_samples - n_excluded)) samples written to $VCF_STEP2"
 
 # Step 3: Remove Individuals with High Missingness
 echo "[INFO] Step 3: Removing individuals with >${IMISS}% missing data"
@@ -675,8 +710,24 @@ fi
 # Step 5: Compress and Index
 echo "[INFO] Step 5: Compressing and Indexing Final VCF"
 FINAL_GZ="${pop}.filtered.vcf.gz"
-bgzip -c "$VCF_STEP4" > "$FINAL_GZ"
+if [[ -n "$STRIP_PREFIX" ]]; then
+    # Positional rename list, built from this same file's own sample order.
+    RENAME_FILE="${pop}.final_sample_names.txt"
+    bcftools query -l "$VCF_STEP4" | sed "s/^${STRIP_PREFIX}//" > "$RENAME_FILE"
+    n_dup=$(sort "$RENAME_FILE" | uniq -d | wc -l)
+    if [[ "$n_dup" -gt 0 ]]; then
+        echo "[ERROR] Stripping '$STRIP_PREFIX' would create $n_dup duplicate sample name(s):" >&2
+        sort "$RENAME_FILE" | uniq -d >&2
+        exit 1
+    fi
+    echo "[INFO] Stripping '$STRIP_PREFIX' from final sample names"
+    bcftools reheader -s "$RENAME_FILE" "$VCF_STEP4" | bgzip -c > "$FINAL_GZ"
+else
+    bgzip -c "$VCF_STEP4" > "$FINAL_GZ"
+fi
 bcftools index --csi "$FINAL_GZ"
+echo "[INFO] Final sample names, e.g.:"
+bcftools query -l "$FINAL_GZ" | awk 'NR<=3'
 
 #######################################################################
 # Verification
@@ -738,6 +789,8 @@ APPLY_SEG_TEST:      $APPLY_SEG_TEST
 SEG_POP_TYPE:        $SEG_POP_TYPE
 SEG_SIGNIFICANCE:    $SEG_SIGNIFICANCE
 SEG_MIN_N:           $SEG_MIN_N
+EXCLUDE_SAMPLE_REGEX: ${EXCLUDE_SAMPLE_REGEX:-none} ($n_excluded of $n_input_samples samples removed before filtering)
+STRIP_PREFIX:        ${STRIP_PREFIX:-none}
 
 Final output
 ------------
