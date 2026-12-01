@@ -52,7 +52,7 @@ The scripts are written for MSI (SLURM, environment modules, `/scratch.global`).
 | Cutadapt | 5.0 | Martin (2011) |
 | BWA (BWA-MEM) | 0.7.17-r1188 | Li (2013) |
 | SAMtools | 1.21 | Danecek et al. (2021) |
-| BCFtools / HTSlib | 1.16 / 1.16 (MSI modules `bcftools/1.16-gcc-8.2.0-5d4xg4y`, `htslib/1.16-gcc-8.2.0-x236tnl`; this build reports itself as "bcftools 1.6") | Danecek et al. (2021) |
+| BCFtools / HTSlib | 1.23.1 / 1.23.1 (MSI module `bcftools/1.23.1`). Data called before Dec 2026 used MSI's mislabeled `bcftools/1.16-gcc-8.2.0-5d4xg4y` module, which is actually BCFtools 1.6 (HTSlib 1.16) | Danecek et al. (2021) |
 | GNU parallel | 20210822 | Tange (2011) |
 | R (base only) | ≥ 4.0 | R Core Team |
 
