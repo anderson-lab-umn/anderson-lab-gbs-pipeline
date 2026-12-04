@@ -3,7 +3,7 @@
 All notable changes to the Anderson Lab GBS Pipeline are recorded here.
 Versions follow [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH.
 
-## [1.0.0] - 2026-MM-DD
+## [1.0.0] - 2026-12-04
 
 First public release. A pre-release version of this pipeline (with BCFtools 1.6; see "BCFtools version" below) was used to re-call the UMN hard red spring wheat F5/F6 GBS cohorts (2020–2026) against IWGSC RefSeq v2.1.
 

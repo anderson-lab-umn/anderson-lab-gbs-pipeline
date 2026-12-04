@@ -9,30 +9,29 @@
       "orcid": "0000-0001-5110-3745"
     },
     {
-      "name": "Anderson, James A.",
-      "affiliation": "Department of Agronomy and Plant Genetics, University of Minnesota"
-    }
-  ],
-  "contributors": [
-    {
-      "name": "Fraser, Max",
-      "affiliation": "University of Minnesota",
-      "type": "ProjectMember"
-    },
-    {
-      "name": "Bajgain, Prabin",
-      "affiliation": "University of Minnesota",
-      "type": "ProjectMember"
+      "name": "Fraser, Max H.",
+      "affiliation": "Global Barley Innovation, AB InBev",
+      "orcid": "0009-0001-8090-336X"
     },
     {
       "name": "Zhang, Xiaofei",
-      "affiliation": "University of Minnesota",
-      "type": "ProjectMember"
+      "affiliation": "Department of Plant Sciences, University of California, Davis, CA, USA",
+      "orcid": "0000-0003-4516-9179"
+    },
+    {
+      "name": "Bajgain, Prabin",
+      "affiliation": "USDA-ARS United States Dairy Forage Research Center, Madison, WI, USA",
+      "orcid": "0000-0002-3093-5582"
     },
     {
       "name": "Gao, Liangliang",
-      "affiliation": "University of Minnesota",
-      "type": "ProjectMember"
+      "affiliation": "Plants for Human Health Institute, North Carolina State University, NC, USA",
+      "orcid": "0000-0002-3864-0631"
+    },
+    {
+      "name": "Anderson, James A.",
+      "affiliation": "Department of Agronomy and Plant Genetics, University of Minnesota",
+      "orcid": "0000-0003-4655-6517"
     }
   ],
   "license": "MIT",
@@ -44,5 +43,7 @@
     "plant breeding",
     "bioinformatics pipeline",
     "SLURM"
-  ]
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-04"
 }

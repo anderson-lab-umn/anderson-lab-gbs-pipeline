@@ -15,14 +15,30 @@ authors:
     affiliation: "Department of Agronomy and Plant Genetics, University of Minnesota"
     email: econley@umn.edu
     orcid: "https://orcid.org/0000-0001-5110-3745"
+  - family-names: Fraser
+    given-names: Max H.
+    affiliation: "Global Barley Innovation, AB InBev"
+    orcid: "https://orcid.org/0009-0001-8090-336X"
+  - family-names: Zhang
+    given-names: Xiaofei
+    affiliation: "Department of Plant Sciences, University of California, Davis, CA, USA"
+    orcid: "https://orcid.org/0000-0003-4516-9179"
+  - family-names: Bajgain
+    given-names: Prabin
+    affiliation: "USDA-ARS United States Dairy Forage Research Center, Madison, WI, USA"
+    orcid: "https://orcid.org/0000-0002-3093-5582"
+  - family-names: Gao
+    given-names: Liangliang
+    affiliation: "Plants for Human Health Institute, North Carolina State University, NC, USA"
+    orcid: "https://orcid.org/0000-0002-3864-0631"
   - family-names: Anderson
     given-names: James A.
     affiliation: "Department of Agronomy and Plant Genetics, University of Minnesota"
+    orcid: "https://orcid.org/0000-0003-4655-6517"
 version: "1.0.0"
-date-released: "2026-11-13"  # update to the actual release date when you tag v1.0.0
+date-released: "2026-12-04"
 license: MIT
 repository-code: "https://github.com/anderson-lab-umn/anderson-lab-gbs-pipeline"
-doi: "10.5281/zenodo.XXXXXXX"
 keywords:
   - genotyping-by-sequencing
   - GBS
