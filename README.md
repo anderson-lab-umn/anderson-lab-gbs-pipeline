@@ -1,5 +1,7 @@
 # Anderson Lab GBS Pipeline
 
+[![DOI](https://zenodo.org/badge/github/980817603.svg)](https://doi.org/10.5281/zenodo.24846900)
+
 A five-step SLURM pipeline that turns raw, multiplexed genotyping-by-sequencing (GBS) reads into a filtered, analysis-ready VCF of SNP calls. It was developed in the Anderson Lab (Department of Agronomy and Plant Genetics, University of Minnesota) for two-enzyme (PstI–MspI) GBS libraries prepared following Poland et al. (2012), and runs on the Minnesota Supercomputing Institute (MSI) cluster.
 
 Supported crops: hexaploid wheat (*Triticum aestivum*), intermediate wheatgrass/Kernza (*Thinopyrum intermedium*), rye (*Secale cereale*), pennycress (*Thlaspi arvense*), and camelina (*Camelina sativa*).
@@ -144,7 +146,7 @@ You'll also need to change the `module load` lines, the SLURM partitions and res
 
 If you use this pipeline, please cite:
 
-> Conley, E., & Anderson, J. A. (2026). *Anderson Lab GBS Pipeline* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+> Conley, E., Fraser, M. H., Zhang, X., Bajgain, P., Gao, L., & Anderson, J. A. (2026). *Anderson Lab GBS Pipeline* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24846901
 
 Please also cite the tools the pipeline wraps:
 
